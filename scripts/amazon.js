@@ -48,7 +48,7 @@ products.forEach((product) => {
         Added
       </div>
 
-      <button class="add-to-cart-button button-primary">
+      <button class="add-to-cart-button button-primary js-add-to-cart-button" data-product-id='${product.id}' data-product-name='${product.name}'>
         Add to Cart
       </button>
     </div>
@@ -57,3 +57,33 @@ products.forEach((product) => {
 });
 document.querySelector('.js-products-grid')
   .innerHTML = productsHTML;
+
+// add to cart functionality
+document.querySelectorAll('.js-add-to-cart-button')
+  .forEach((buttonElement) => {
+    buttonElement.addEventListener('click', () => {
+      // console.log('Added Product to Cart');
+      // console.log('Name of added product is ' + buttonElement.dataset.productName);
+      const {productName, productId} = buttonElement.dataset;
+      // console.log('productID of added product is ' + productId);
+      // * checking if the given product is already in the cart
+      // loop through the cart
+      // check if the current cart object's productId is same as the productId being added
+      // if same, quantity++
+      let isAlreadyInCart = false;
+      cart.forEach((cartObject) => { 
+        if(cartObject.productId === productId) { // if product already in cart
+          isAlreadyInCart = true;
+          cartObject.quantity++;
+        }
+      });
+      if(!isAlreadyInCart) {
+        const cartObject = {
+          productId: productId,
+          quantity: 1
+        }
+        cart.push(cartObject);
+      }
+      console.log(cart);
+    });
+  });
