@@ -58,14 +58,16 @@ products.forEach((product) => {
 document.querySelector('.js-products-grid')
   .innerHTML = productsHTML;
 
+// update the cart quantity label on initial startup
+updateCartLabel();
+
 // add to cart functionality
 document.querySelectorAll('.js-add-to-cart-button')
   .forEach((buttonElement) => {
+    // on clicking add to cart button functionality
     buttonElement.addEventListener('click', () => {
-      // console.log('Added Product to Cart');
-      // console.log('Name of added product is ' + buttonElement.dataset.productName);
+      // console.log(getCartQuantity());
       const {productName, productId} = buttonElement.dataset;
-      // console.log('productID of added product is ' + productId);
       // * checking if the given product is already in the cart
       // loop through the cart
       // check if the current cart object's productId is same as the productId being added
@@ -85,5 +87,12 @@ document.querySelectorAll('.js-add-to-cart-button')
         cart.push(cartObject);
       }
       console.log(cart);
+      updateCartLabel();
     });
   });
+
+function updateCartLabel() {
+  const cartQuantityLabelElem = document.querySelector('.js-cart-quantity');
+  const currentCartQuantity = getCartQuantity();
+  cartQuantityLabelElem.innerText = currentCartQuantity;
+}
