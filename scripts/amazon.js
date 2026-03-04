@@ -27,7 +27,7 @@ products.forEach((product) => {
       </div>
 
       <div class="product-quantity-container">
-        <select>
+        <select class="js-quantity-select-${product.id}">
           <option selected value="1">1</option>
           <option value="2">2</option>
           <option value="3">3</option>
@@ -61,28 +61,30 @@ document.querySelector('.js-products-grid')
 // update the cart quantity label on initial startup
 updateCartLabel();
 
-// add to cart functionality
+// * add to cart functionality
 document.querySelectorAll('.js-add-to-cart-button')
   .forEach((buttonElement) => {
-    // on clicking add to cart button functionality
+    // * on clicking add to cart button functionality
     buttonElement.addEventListener('click', () => {
       // console.log(getCartQuantity());
       const {productName, productId} = buttonElement.dataset;
       // * checking if the given product is already in the cart
+      // getting value from quantity select
+      const quantityToAdd = Number(document.querySelector(`.js-quantity-select-${productId}`).value);
       // loop through the cart
       // check if the current cart object's productId is same as the productId being added
-      // if same, quantity++
+      // if same, quantity += quantity in dropdown
       let isAlreadyInCart = false;
       cart.forEach((cartObject) => { 
         if(cartObject.productId === productId) { // if product already in cart
           isAlreadyInCart = true;
-          cartObject.quantity++;
+          cartObject.quantity += quantityToAdd; // need to change this part
         }
       });
       if(!isAlreadyInCart) {
         const cartObject = {
           productId: productId,
-          quantity: 1
+          quantity: quantityToAdd
         }
         cart.push(cartObject);
       }
