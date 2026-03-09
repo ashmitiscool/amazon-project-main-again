@@ -1,4 +1,4 @@
-const products = [
+export const products = [
   {
     id: "9b2d6a5e-1c73-4f88-a2b4-6e1c9d7f0a35",
     image: "images/products/backpack.jpg",
