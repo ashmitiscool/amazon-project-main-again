@@ -1,6 +1,10 @@
+import {cart, getCartQuantity} from "../data/cart.js";
 // products array from data/products.js
 
 let productsHTML = '';
+
+let addedToCartTimeoutId = '';
+
 // generating the HTML
 products.forEach((product) => {
   const productHTML = /* html */ `
@@ -43,7 +47,7 @@ products.forEach((product) => {
 
       <div class="product-spacer"></div>
 
-      <div class="added-to-cart">
+      <div class="added-to-cart js-added-to-cart-${product.id}">
         <img src="images/icons/checkmark.png">
         Added
       </div>
@@ -61,37 +65,51 @@ document.querySelector('.js-products-grid')
 // update the cart quantity label on initial startup
 updateCartLabel();
 
+initializeAddToCartButtons();
 // * add to cart functionality
-document.querySelectorAll('.js-add-to-cart-button')
-  .forEach((buttonElement) => {
-    // * on clicking add to cart button functionality
-    buttonElement.addEventListener('click', () => {
-      // console.log(getCartQuantity());
-      const {productName, productId} = buttonElement.dataset;
-      // * checking if the given product is already in the cart
-      // getting value from quantity select
-      const quantityToAdd = Number(document.querySelector(`.js-quantity-select-${productId}`).value);
-      // loop through the cart
-      // check if the current cart object's productId is same as the productId being added
-      // if same, quantity += quantity in dropdown
-      let isAlreadyInCart = false;
-      cart.forEach((cartObject) => { 
-        if(cartObject.productId === productId) { // if product already in cart
-          isAlreadyInCart = true;
-          cartObject.quantity += quantityToAdd; // need to change this part
+// cart from data/cart.js
+function initializeAddToCartButtons() {
+  document.querySelectorAll('.js-add-to-cart-button')
+    .forEach((buttonElement) => {
+      // * on clicking add to cart button functionality
+      buttonElement.addEventListener('click', () => {
+        // console.log(getCartQuantity());
+        const {productName, productId} = buttonElement.dataset;
+        // * checking if the given product is already in the cart
+        // getting value from quantity select
+        const quantityToAdd = Number(document.querySelector(`.js-quantity-select-${productId}`).value);
+        // loop through the cart
+        // check if the current cart object's productId is same as the productId being added
+        // if same, quantity += quantity in dropdown
+        let isAlreadyInCart = false;
+        cart.forEach((cartObject) => { 
+          if(cartObject.productId === productId) { // if product already in cart
+            isAlreadyInCart = true;
+            cartObject.quantity += quantityToAdd; // need to change this part
+          }
+        });
+        if(!isAlreadyInCart) {
+          const cartObject = {
+            productId,
+            quantity: quantityToAdd
+          }
+          cart.push(cartObject);
         }
+        console.log(cart);
+        updateCartLabel();
+        // * display the "Added to cart" label after added to cart
+        // ISSUE: if add to cart button clicked on one product and then immediately clicked another button, then the first product's added to cart tooltip doesn't disappear
+        document.querySelector(`.js-added-to-cart-${productId}`)
+          .classList.add('opacity1');
+          // remove the previous to create a new timeout
+          clearTimeout(addedToCartTimeoutId);
+        addedToCartTimeoutId = setTimeout(() => {
+          document.querySelector(`.js-added-to-cart-${productId}`)
+            .classList.remove('opacity1');
+        }, 2000)
       });
-      if(!isAlreadyInCart) {
-        const cartObject = {
-          productId: productId,
-          quantity: quantityToAdd
-        }
-        cart.push(cartObject);
-      }
-      console.log(cart);
-      updateCartLabel();
     });
-  });
+}
 
 function updateCartLabel() {
   const cartQuantityLabelElem = document.querySelector('.js-cart-quantity');
