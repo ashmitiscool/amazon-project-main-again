@@ -3,7 +3,7 @@ import {cart, getCartQuantity} from "../data/cart.js";
 
 let productsHTML = '';
 
-let addedToCartTimeoutId = '';
+let addedToCartTimeoutIdObj = {}; // {productId: timeoutId}
 
 // generating the HTML
 products.forEach((product) => {
@@ -102,8 +102,8 @@ function initializeAddToCartButtons() {
         document.querySelector(`.js-added-to-cart-${productId}`)
           .classList.add('opacity1');
           // remove the previous to create a new timeout
-          clearTimeout(addedToCartTimeoutId);
-        addedToCartTimeoutId = setTimeout(() => {
+          clearTimeout(addedToCartTimeoutIdObj[productId]);
+        addedToCartTimeoutIdObj[productId] = setTimeout(() => {
           document.querySelector(`.js-added-to-cart-${productId}`)
             .classList.remove('opacity1');
         }, 2000)
