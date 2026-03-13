@@ -1,4 +1,4 @@
-import {cart, getCartQuantity} from "../data/cart.js";
+import {cart, getCartQuantity, updateCart} from "../data/cart.js";
 import {products} from "../data/products.js"
 
 let productsHTML = '';
@@ -99,31 +99,7 @@ function displayAddedToast(productId) {
 
 }
 
-function updateCart(productId) {
-  // doc: updateCart(): For a given productId, read the quantity and update cart accordingly
 
-  // * checking if the given product is already in the cart
-  // getting value from quantity select
-  const quantityToAdd = Number(document.querySelector(`.js-quantity-select-${productId}`).value);
-  // loop through the cart
-  // check if the current cart object's productId is same as the productId being added
-  // if same, quantity += quantity in dropdown
-  let isAlreadyInCart = false;
-  cart.forEach((cartObject) => { 
-    if(cartObject.productId === productId) { // if product already in cart
-      isAlreadyInCart = true;
-      cartObject.quantity += quantityToAdd;
-    }
-  });
-  if(!isAlreadyInCart) {
-    const cartObject = {
-      productId,
-      quantity: quantityToAdd
-    }
-    cart.push(cartObject);
-  }
-  console.log(cart);
-}
 
 function updateCartQuantityElem() {
   const cartQuantityLabelElem = document.querySelector('.js-cart-quantity');
