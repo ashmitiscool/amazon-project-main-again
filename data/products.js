@@ -688,3 +688,8 @@ export const products = [
     ]
   }
 ];
+
+/** Function which takes id as input and returns the matching product object */
+export function getProduct(id) {
+  return products.find((productObj) => productObj.id === id);
+}

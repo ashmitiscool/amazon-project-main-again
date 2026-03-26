@@ -8,7 +8,16 @@
  */
 
 // cart format: productId, quantity
-export const cart = [];
+export const cart = [
+  {
+    productId: 'bc2847e9-5323-403f-b7cf-57fde044a955',
+    quantity: 4
+  },
+  {
+    productId: 'aaa65ef3-8d6f-4eb3-bc9b-a6ea49047d8f',
+    quantity: 3
+  }
+];
 export function getCartQuantity() {
   // return cart.length; // this doesn't work as each product can have quantity greater than 1 also
   let cartQuantity = 0;
