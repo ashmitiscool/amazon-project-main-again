@@ -1,5 +1,7 @@
 import { cart } from "../data/cart.js";
 import { products, getProduct } from "../data/products.js";
+import {formatCurrency} from "./utils/money.js"
+
 // * generating the html for cart products summary at checkout
 // TODO: load the product image as well, currently hardcoded
 let orderSummaryHTML = '';
@@ -21,7 +23,7 @@ cart.forEach((cartItem) => {
           ${product.name}
         </div>
         <div class="product-price">
-          $${(product.priceCents / 100).toFixed(2)}
+          $${formatCurrency(product.priceCents)}
         </div>
         <div class="product-quantity">
           <span>
