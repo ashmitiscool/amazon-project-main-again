@@ -29,6 +29,7 @@ export function getCartQuantity() {
 
 export function updateCart(productId) {
   // doc: updateCart(): For a given productId, read the quantity and update cart accordingly
+  // doc: add new item to cart if not already in it, else just update the quantity of it.
 
   // * checking if the given product is already in the cart
   // getting value from quantity select
@@ -50,5 +51,16 @@ export function updateCart(productId) {
     }
     cart.push(cartObject);
   }
+  console.log(cart);
+}
+
+export function removeFromCart(productId) {
+  // loop through cart,
+  // if productId matches ItemId, delete that item from the cart
+  const index = cart.findIndex(cartItem => cartItem.productId === productId);
+  if(index !== -1) {
+    cart.splice(index, 1);
+  }
+  console.log(`The cart now is:`);
   console.log(cart);
 }
