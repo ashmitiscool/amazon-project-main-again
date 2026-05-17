@@ -1,9 +1,14 @@
-import { cart, updateCart, removeFromCart } from "../data/cart.js";
+import { cart, updateCart, removeFromCart, getCartQuantity } from "../data/cart.js";
 import { products, getProduct } from "../data/products.js";
 import {formatCurrency} from "./utils/money.js";
 
+function renderCheckoutQuantity() {
+  const cartQuantity = getCartQuantity();
+  document.querySelector('.js-return-to-home-link')
+    .innerText = (cartQuantity !== 1) ? `${cartQuantity} items` : `${cartQuantity} item`;
+}
+
 // * generating the html for cart products summary at checkout
-// RESOLVED: Delivery option radio buttons are all linked together, should be made separate.
 function renderOrderSummary() {
   let orderSummaryHTML = '';
   cart.forEach((cartItem) => {
@@ -97,8 +102,10 @@ function renderOrderSummary() {
     document.querySelector(`.js-delete-button-${cartItem.productId}`)
       .addEventListener('click', () => {
         removeFromCart(cartItem.productId);
+        renderCheckoutQuantity();
         renderOrderSummary();
       });
   })
 }
+renderCheckoutQuantity();
 renderOrderSummary();
