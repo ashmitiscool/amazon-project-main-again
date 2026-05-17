@@ -8,7 +8,7 @@
  */
 
 // cart format: productId, quantity
-export const cart = [
+export const cart = JSON.parse(localStorage.getItem("cart")) ?? [
   {
     productId: 'bc2847e9-5323-403f-b7cf-57fde044a955',
     quantity: 4
@@ -52,6 +52,7 @@ export function updateCart(productId) {
     cart.push(cartObject);
   }
   console.log(cart);
+  saveCartToLocalStorage();
 }
 
 export function removeFromCart(productId) {
@@ -63,4 +64,9 @@ export function removeFromCart(productId) {
   }
   console.log(`The cart now is:`);
   console.log(cart);
+  saveCartToLocalStorage();
+}
+
+function saveCartToLocalStorage() {
+  localStorage.setItem("cart", JSON.stringify(cart));
 }
