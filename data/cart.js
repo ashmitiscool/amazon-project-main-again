@@ -26,13 +26,12 @@ export function getCartQuantity() {
   return cartQuantity;
 }
 
-export function updateCart(productId) {
+export function updateCart(productId, quantityToAdd) {
+  console.log("updateCart() called");
   // doc: updateCart(): For a given productId, read the quantity and update cart accordingly
   // doc: add new item to cart if not already in it, else just update the quantity of it.
 
   // * checking if the given product is already in the cart
-  // getting value from quantity select
-  const quantityToAdd = Number(document.querySelector(`.js-quantity-select-${productId}`).value);
   // loop through the cart
   // check if the current cart object's productId is same as the productId being added
   // if same, quantity += quantity in dropdown

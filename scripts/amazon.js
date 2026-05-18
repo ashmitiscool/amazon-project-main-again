@@ -76,8 +76,9 @@ function initializeAddToCartButtons() {
       // on clicking add to cart button functionality
       buttonElement.addEventListener('click', () => {
         const {productId} = buttonElement.dataset;
+        const quantityToAdd = document.querySelector(`.js-quantity-select-${productId}`).value;
         // doc: updateCart(): For a given productId, read the quantity and update cart accordingly
-        updateCart(productId);
+        updateCart(productId, Number(quantityToAdd));
         // change the cart quantity element above the cart icon to updated cart quantity
         updateCartQuantityElem();
         // display the "Added to cart" toast after product added to cart
