@@ -53,6 +53,28 @@ export function updateCart(productId, quantityToAdd) {
   saveCartToLocalStorage();
 }
 
+export function setQuantityTo(productId, targetQuantity) {
+  console.log("setQuantityTo() called");
+  // doc: updateCart(): For a given productId, read the quantity and set the quantity to that.
+
+  // * checking if the given product is already in the cart
+  // loop through the cart
+  // check if the current cart object's productId is same as the productId being added
+  // if same, quantity = targetQuantity 
+  let isInCart = false;
+  cart.forEach((cartObject) => { 
+    if(cartObject.productId === productId) { // if product already in cart
+      isInCart = true;
+      cartObject.quantity = targetQuantity;
+    }
+  });
+  if(!isInCart) {
+    console.log('!! The given productId is not in the cart !!');
+  }
+  console.log(cart);
+  saveCartToLocalStorage();
+}
+
 export function removeFromCart(productId) {
   // loop through cart,
   // if productId matches ItemId, delete that item from the cart
