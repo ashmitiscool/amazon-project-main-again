@@ -105,5 +105,8 @@ function displayAddedToast(productId) {
 function updateCartQuantityElem() {
   const cartQuantityLabelElem = document.querySelector('.js-cart-quantity');
   const currentCartQuantity = getCartQuantity();
-  cartQuantityLabelElem.innerText = currentCartQuantity;
+  if(currentCartQuantity != 0)
+    cartQuantityLabelElem.innerText = currentCartQuantity;
+  else
+    cartQuantityLabelElem.innerText = '';
 }
