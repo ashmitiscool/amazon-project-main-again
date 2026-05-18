@@ -19,7 +19,6 @@ export const cart = JSON.parse(localStorage.getItem("cart")) ?? [
   }
 ];
 export function getCartQuantity() {
-  // return cart.length; // this doesn't work as each product can have quantity greater than 1 also
   let cartQuantity = 0;
   cart.forEach((cartObj) => {
     cartQuantity += cartObj.quantity;

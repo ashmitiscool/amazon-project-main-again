@@ -35,9 +35,12 @@ function renderOrderSummary() {
             <span>
               Quantity: <span class="quantity-label">${cartItem.quantity}</span>
             </span>
-            <span class="update-quantity-link link-primary">
-              Update
+            <span class="update-quantity-link link-primary js-update-quantity-link-${cartItem.productId}"
+            data-product-id="${cartItem.productId}">
+              Update              
             </span>
+            <input class="update-quantity-input js-update-quantity-input-${cartItem.productId} link-primary invis">
+            <span class="save-link js-save-link-${cartItem.productId} link-primary invis">Save</span>
             <span class="delete-quantity-link link-primary js-delete-button-${cartItem.productId}">
               Delete
             </span>
@@ -97,15 +100,50 @@ function renderOrderSummary() {
   // Rendering the order summary
   document.querySelector('.order-summary').innerHTML = orderSummaryHTML;
 
-  // Adding event listeners for delete buttons:
   cart.forEach((cartItem) => {
+    // Adding event listeners for delete buttons:
     document.querySelector(`.js-delete-button-${cartItem.productId}`)
       .addEventListener('click', () => {
         removeFromCart(cartItem.productId);
         renderCheckoutQuantity();
         renderOrderSummary();
       });
+
+    // Adding event listeners for update quantity buttons:
+    const updateLink = document.querySelector(`.js-update-quantity-link-${cartItem.productId}`);
+    updateLink.addEventListener('click', () => {
+      // console.log(updateLink.dataset.productId);
+      const productId = updateLink.dataset.productId;
+      displayQuantitySelect(productId);
+    });
   })
 }
 renderCheckoutQuantity();
 renderOrderSummary();
+
+function displayQuantitySelect(productId) {
+  // console.log(document.querySelector(`.js-update-quantity-input-${productId}`))
+  // console.log(document.querySelector(`.js-save-link-${productId}`))
+  document.querySelector(`.js-update-quantity-input-${productId}`)
+    .classList.remove('invis');
+  document.querySelector(`.js-save-link-${productId}`)
+    .classList.remove('invis');
+  document.querySelector(`.js-delete-button-${productId}`)
+    .classList.add('invis');
+  document.querySelector(`.js-update-quantity-link-${productId}`)
+    .classList.add('invis');
+
+
+  // updateLink.innerHTML = /*html*/ `
+  //   <input class="update-quantity-input">
+  //   <span class="save-link js-save-link-${productId}">Save</span>
+  // `;
+  // const deleteLink = document.querySelector(`.js-delete-button-${productId}`);
+  // // console.log(deleteLink);
+  // deleteLink.classList.add("invis");
+  // const saveQuantityLink = document.querySelector(`.js-save-link-${productId}`);
+  // // console.log(saveQuantityLink);
+  // saveQuantityLink.addEventListener('click', () => {
+
+  // });
+}

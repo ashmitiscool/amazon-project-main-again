@@ -209,3 +209,11 @@
   margin-top: 11px;
   margin-bottom: 15px;
 }
+
+.update-quantity-input {
+  width: 30px;
+}
+
+.invis {
+  display: none;
+}
