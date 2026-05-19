@@ -120,12 +120,13 @@ function renderOrderSummary() {
     // save link onclick functionality
     document.querySelector(`.js-save-link-${cartItem.productId}`)
       .addEventListener('click', () => {
-        // console.log('working');
-        console.log(document.querySelector(`.js-update-quantity-input-${cartItem.productId}`).value);
-        const quantityToChangeTo = Number(document.querySelector(`.js-update-quantity-input-${cartItem.productId}`).value);
-        setQuantityTo(cartItem.productId, quantityToChangeTo);
-        renderCheckoutQuantity();
-        renderOrderSummary();
+        saveNewQuantity(cartItem.productId);
+      })
+    document.querySelector(`.js-update-quantity-input-${cartItem.productId}`)
+      .addEventListener('keydown', (e) => {
+        console.log(e.key);
+        if(e.key == 'Enter')
+          saveNewQuantity(cartItem.productId);
       })
   })
 }
@@ -133,8 +134,6 @@ renderCheckoutQuantity();
 renderOrderSummary();
 
 function displayQuantitySelect(productId) {
-  // console.log(document.querySelector(`.js-update-quantity-input-${productId}`))
-  // console.log(document.querySelector(`.js-save-link-${productId}`))
   const quantityLabel = document.querySelector(`.js-quantity-label-${productId}`);
     quantityLabel.classList.add('invis');
   const quantityInput = document.querySelector(`.js-update-quantity-input-${productId}`);
@@ -146,21 +145,14 @@ function displayQuantitySelect(productId) {
     .classList.add('invis');
   document.querySelector(`.js-update-quantity-link-${productId}`)
     .classList.add('invis');
-
-  // updateLink.innerHTML = /*html*/ `
-  //   <input class="update-quantity-input">
-  //   <span class="save-link js-save-link-${productId}">Save</span>
-  // `;
-  // const deleteLink = document.querySelector(`.js-delete-button-${productId}`);
-  // // console.log(deleteLink);
-  // deleteLink.classList.add("invis");
-  // const saveQuantityLink = document.querySelector(`.js-save-link-${productId}`);
-  // // console.log(saveQuantityLink);
-  // saveQuantityLink.addEventListener('click', () => {
-
-  // });
 }
 
-function updateCartQuantity() {
-  // document.querySelector(`.js-save-link-${cartItem.productId}`)
+function saveNewQuantity(productId) {
+  // console.log('working');
+  console.log(document.querySelector(`.js-update-quantity-input-${productId}`).value);
+  const quantityToChangeTo = Number(document.querySelector(`.js-update-quantity-input-${productId}`).value);
+  if(quantityToChangeTo >= 0 && quantityToChangeTo < 1000)
+    setQuantityTo(productId, quantityToChangeTo);
+  renderCheckoutQuantity();
+  renderOrderSummary();
 }
