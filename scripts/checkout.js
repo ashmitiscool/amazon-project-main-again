@@ -1,6 +1,8 @@
+import dayjs from 'https://cdn.jsdelivr.net/npm/dayjs@1/+esm';
 import { cart, updateCart, removeFromCart, getCartQuantity, setQuantityTo } from "../data/cart.js";
 import { products, getProduct } from "../data/products.js";
-import {formatCurrency} from "./utils/money.js";
+import { formatCurrency } from "./utils/money.js";
+import { formatDate } from "./utils/date.js";
 
 function renderCheckoutQuantity() {
   const cartQuantity = getCartQuantity();
@@ -57,7 +59,7 @@ function renderOrderSummary() {
               name="delivery-radio-${cartItem.productId}">
             <div>
               <div class="delivery-option-date">
-                Tuesday, June 21
+                ${formatDate(dayjs(), 7)}
               </div>
               <div class="delivery-option-price">
                 FREE Shipping
@@ -70,7 +72,7 @@ function renderOrderSummary() {
               name="delivery-radio-${cartItem.productId}">
             <div>
               <div class="delivery-option-date">
-                Wednesday, June 15
+                ${formatDate(dayjs(), 3)}
               </div>
               <div class="delivery-option-price">
                 $4.99 - Shipping
@@ -83,7 +85,7 @@ function renderOrderSummary() {
               name="delivery-radio-${cartItem.productId}">
             <div>
               <div class="delivery-option-date">
-                Monday, June 13
+                ${formatDate(dayjs(), 1)}
               </div>
               <div class="delivery-option-price">
                 $9.99 - Shipping
