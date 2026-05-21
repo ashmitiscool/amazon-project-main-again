@@ -14,11 +14,12 @@ function renderCheckoutQuantity() {
 function renderOrderSummary() {
   let orderSummaryHTML = '';
   cart.forEach((cartItem) => {
+    console.log("The productId is: ", cartItem.productId);
     const product = getProduct(cartItem.productId);
     // console.log(product);
     const productHTML = /* html */ `
     <div class="cart-item-container">
-      <div class="delivery-date">
+      <div class="delivery-date js-selected-delivery-date-${cartItem.productId}">
         Delivery date: Tuesday, June 21
       </div>
 
@@ -55,10 +56,11 @@ function renderOrderSummary() {
           </div>
           <div class="delivery-option">
             <input type="radio" checked
-              class="delivery-option-input"
-              name="delivery-radio-${cartItem.productId}">
+              class="delivery-option-input js-delivery-option-input-${cartItem.productId}"
+              name="delivery-radio-${cartItem.productId}"
+              data-delivery-days="7">
             <div>
-              <div class="delivery-option-date">
+              <div class="delivery-option-date js-7-days-delivery-${cartItem.productId}">
                 ${formatDate(dayjs(), 7)}
               </div>
               <div class="delivery-option-price">
@@ -68,10 +70,11 @@ function renderOrderSummary() {
           </div>
           <div class="delivery-option">
             <input type="radio"
-              class="delivery-option-input"
-              name="delivery-radio-${cartItem.productId}">
+              class="delivery-option-input js-delivery-option-input-${cartItem.productId}"
+              name="delivery-radio-${cartItem.productId}"
+              data-delivery-days="3">
             <div>
-              <div class="delivery-option-date">
+              <div class="delivery-option-date js-3-days-delivery-${cartItem.productId}">
                 ${formatDate(dayjs(), 3)}
               </div>
               <div class="delivery-option-price">
@@ -81,10 +84,11 @@ function renderOrderSummary() {
           </div>
           <div class="delivery-option">
             <input type="radio"
-              class="delivery-option-input"
-              name="delivery-radio-${cartItem.productId}">
+              class="delivery-option-input js-delivery-option-input-${cartItem.productId}"
+              name="delivery-radio-${cartItem.productId}"
+              data-delivery-days="1">
             <div>
-              <div class="delivery-option-date">
+              <div class="delivery-option-date js-1-days-delivery-${cartItem.productId}">
                 ${formatDate(dayjs(), 1)}
               </div>
               <div class="delivery-option-price">
@@ -99,7 +103,7 @@ function renderOrderSummary() {
     orderSummaryHTML += productHTML;
   });
   // console.log(orderSummaryHTML);
-  // Rendering the order summary
+  // * Rendering the order summary
   document.querySelector('.order-summary').innerHTML = orderSummaryHTML;
 
   cart.forEach((cartItem) => {
@@ -130,6 +134,17 @@ function renderOrderSummary() {
         if(e.key == 'Enter')
           saveNewQuantity(cartItem.productId);
       })
+
+    // delivery options functionality
+    document.querySelectorAll(`.js-delivery-option-input-${cartItem.productId}`)
+      .forEach((deliveryOption) => {
+        deliveryOption.addEventListener('click', () => {
+          // console.log('Hello world' + cartItem.productId);
+          setFinalDeliveryDate(cartItem.productId);
+        })
+      })
+
+    setFinalDeliveryDate(cartItem.productId);
   })
 }
 renderCheckoutQuantity();
@@ -157,4 +172,19 @@ function saveNewQuantity(productId) {
     setQuantityTo(productId, quantityToChangeTo);
   renderCheckoutQuantity();
   renderOrderSummary();
+}
+
+function setFinalDeliveryDate(productId) {
+  // productId = 'aaa65ef3-8d6f-4eb3-bc9b-a6ea49047d8f';
+  // console.log(document.querySelector(`.js-delivery-option-input-${productId}`));
+  document.querySelectorAll(`.js-delivery-option-input-${productId}`)
+    .forEach((deliveryOption) => {
+      if(deliveryOption.checked) {
+        // console.log(deliveryOption.dataset.deliveryDays);
+        const deliveryDays = deliveryOption.dataset.deliveryDays;
+        const finalDeliveryDate = document.querySelector(`.js-${deliveryDays}-days-delivery-${productId}`).innerText;
+        document.querySelector(`.js-selected-delivery-date-${productId}`)
+          .innerText = 'Delivery date: ' + finalDeliveryDate;
+      }
+    })
 }

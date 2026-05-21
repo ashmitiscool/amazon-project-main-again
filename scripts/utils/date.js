@@ -1,6 +1,6 @@
 import dayjs from 'https://cdn.jsdelivr.net/npm/dayjs@1/+esm';
 
-export function formatDate(dayJS, days) {
+export function formatDate(dayJS, days = 0) {
   // doc: dayJS: dayjs object
   // doc: returns a string with date = (dayJS object + days) formatted in [dddd, MMMM D] format
   // console.log('formatDate() called');
