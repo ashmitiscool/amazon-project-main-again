@@ -4,6 +4,8 @@ import { products, getProduct } from "../data/products.js";
 import { formatCurrency } from "./utils/money.js";
 import { formatDate } from "./utils/date.js";
 
+const today = dayjs();
+
 function renderCheckoutQuantity() {
   const cartQuantity = getCartQuantity();
   document.querySelector('.js-return-to-home-link')
@@ -61,7 +63,7 @@ function renderOrderSummary() {
               data-delivery-days="7">
             <div>
               <div class="delivery-option-date js-7-days-delivery-${cartItem.productId}">
-                ${formatDate(dayjs(), 7)}
+                ${formatDate(today, 7)}
               </div>
               <div class="delivery-option-price">
                 FREE Shipping
@@ -75,7 +77,7 @@ function renderOrderSummary() {
               data-delivery-days="3">
             <div>
               <div class="delivery-option-date js-3-days-delivery-${cartItem.productId}">
-                ${formatDate(dayjs(), 3)}
+                ${formatDate(today, 3)}
               </div>
               <div class="delivery-option-price">
                 $4.99 - Shipping
@@ -89,7 +91,7 @@ function renderOrderSummary() {
               data-delivery-days="1">
             <div>
               <div class="delivery-option-date js-1-days-delivery-${cartItem.productId}">
-                ${formatDate(dayjs(), 1)}
+                ${formatDate(today, 1)}
               </div>
               <div class="delivery-option-price">
                 $9.99 - Shipping
