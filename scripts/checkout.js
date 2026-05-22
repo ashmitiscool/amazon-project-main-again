@@ -58,7 +58,7 @@ function renderOrderSummary() {
           </div>
           <div class="delivery-option">
             <input type="radio" checked
-              class="delivery-option-input js-delivery-option-input-${cartItem.productId}"
+              class="delivery-option-input js-delivery-option-input-${cartItem.productId} js-delivery-option-1-${cartItem.productId}"
               name="delivery-radio-${cartItem.productId}"
               data-delivery-days="7">
             <div>
@@ -72,7 +72,7 @@ function renderOrderSummary() {
           </div>
           <div class="delivery-option">
             <input type="radio"
-              class="delivery-option-input js-delivery-option-input-${cartItem.productId}"
+              class="delivery-option-input js-delivery-option-input-${cartItem.productId} js-delivery-option-2-${cartItem.productId}"
               name="delivery-radio-${cartItem.productId}"
               data-delivery-days="3">
             <div>
@@ -86,7 +86,7 @@ function renderOrderSummary() {
           </div>
           <div class="delivery-option">
             <input type="radio"
-              class="delivery-option-input js-delivery-option-input-${cartItem.productId}"
+              class="delivery-option-input js-delivery-option-input-${cartItem.productId} js-delivery-option-3-${cartItem.productId}"
               name="delivery-radio-${cartItem.productId}"
               data-delivery-days="1">
             <div>
@@ -190,3 +190,13 @@ function setFinalDeliveryDate(productId) {
       }
     })
 }
+
+function setDeliveryOptions() {
+  cart.forEach((cartItem) => {
+    // console.log(cartItem.deliveryOption);
+    // js-delivery-option-1-${cartItem.productId}
+    document.querySelector(`.js-delivery-option-${cartItem.deliveryOption}-${cartItem.productId}`)
+      .checked = true;
+  });
+}
+setDeliveryOptions()

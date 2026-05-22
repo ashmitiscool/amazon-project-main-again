@@ -3,6 +3,7 @@
   * {
   *  productId: ...
   *  quantity: ...
+  *  deliveryOption: ...
   * }
  * ]
  */
@@ -11,11 +12,13 @@
 export const cart = JSON.parse(localStorage.getItem("cart")) ?? [
   {
     productId: 'bc2847e9-5323-403f-b7cf-57fde044a955',
-    quantity: 4
+    quantity: 4,
+    deliveryOption: 1
   },
   {
     productId: 'aaa65ef3-8d6f-4eb3-bc9b-a6ea49047d8f',
-    quantity: 3
+    quantity: 3,
+    deliveryOption: 1
   }
 ];
 export function getCartQuantity() {
@@ -27,7 +30,6 @@ export function getCartQuantity() {
 }
 
 export function updateCart(productId, quantityToAdd) {
-  console.log("updateCart() called");
   // doc: updateCart(): For a given productId, read the quantity and update cart accordingly
   // doc: add new item to cart if not already in it, else just update the quantity of it.
 
@@ -42,10 +44,12 @@ export function updateCart(productId, quantityToAdd) {
       cartObject.quantity += quantityToAdd;
     }
   });
+  // if not already in the cart
   if(!isAlreadyInCart) {
     const cartObject = {
       productId,
-      quantity: quantityToAdd
+      quantity: quantityToAdd,
+      deliveryOption: 2
     }
     cart.push(cartObject);
   }
