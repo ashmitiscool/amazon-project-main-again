@@ -1,5 +1,5 @@
 import dayjs from 'https://cdn.jsdelivr.net/npm/dayjs@1/+esm';
-import { cart, updateCart, removeFromCart, getCartQuantity, setQuantityTo } from "../data/cart.js";
+import { cart, updateCart, removeFromCart, getCartQuantity, setQuantityTo, saveCartToLocalStorage } from "../data/cart.js";
 import { products, getProduct } from "../data/products.js";
 import { formatCurrency } from "./utils/money.js";
 import { formatDate } from "./utils/date.js";
@@ -60,7 +60,7 @@ function renderOrderSummary() {
             <input type="radio" checked
               class="delivery-option-input js-delivery-option-input-${cartItem.productId} js-delivery-option-1-${cartItem.productId}"
               name="delivery-radio-${cartItem.productId}"
-              data-delivery-days="7">
+              data-delivery-days="7" data-delivery-option="1">
             <div>
               <div class="delivery-option-date js-7-days-delivery-${cartItem.productId}">
                 ${formatDate(today, 7)}
@@ -74,7 +74,7 @@ function renderOrderSummary() {
             <input type="radio"
               class="delivery-option-input js-delivery-option-input-${cartItem.productId} js-delivery-option-2-${cartItem.productId}"
               name="delivery-radio-${cartItem.productId}"
-              data-delivery-days="3">
+              data-delivery-days="3" data-delivery-option="2">
             <div>
               <div class="delivery-option-date js-3-days-delivery-${cartItem.productId}">
                 ${formatDate(today, 3)}
@@ -88,7 +88,7 @@ function renderOrderSummary() {
             <input type="radio"
               class="delivery-option-input js-delivery-option-input-${cartItem.productId} js-delivery-option-3-${cartItem.productId}"
               name="delivery-radio-${cartItem.productId}"
-              data-delivery-days="1">
+              data-delivery-days="1" data-delivery-option="3">
             <div>
               <div class="delivery-option-date js-1-days-delivery-${cartItem.productId}">
                 ${formatDate(today, 1)}
@@ -137,11 +137,16 @@ function renderOrderSummary() {
           saveNewQuantity(cartItem.productId);
       })
 
-    // delivery options functionality
+    // delivery options / radio buttons functionality
     document.querySelectorAll(`.js-delivery-option-input-${cartItem.productId}`)
       .forEach((deliveryOption) => {
         deliveryOption.addEventListener('click', () => {
           // console.log('Hello world' + cartItem.productId);
+          // console.log(deliveryOption.dataset.deliveryOption);
+          cartItem.deliveryOption = deliveryOption.dataset.deliveryOption;
+          // console.log('The cart is rn:');
+          // console.log(cart);
+          saveCartToLocalStorage();
           setFinalDeliveryDate(cartItem.productId);
         })
       })
@@ -177,6 +182,7 @@ function saveNewQuantity(productId) {
 }
 
 function setFinalDeliveryDate(productId) {
+  // doc: reads through all the delivery options of that particular productId on checkout page, checks which option is checked and displays that particular delivery option date on the final delivery date label
   // productId = 'aaa65ef3-8d6f-4eb3-bc9b-a6ea49047d8f';
   // console.log(document.querySelector(`.js-delivery-option-input-${productId}`));
   document.querySelectorAll(`.js-delivery-option-input-${productId}`)

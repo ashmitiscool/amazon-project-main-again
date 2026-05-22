@@ -91,6 +91,6 @@ export function removeFromCart(productId) {
   saveCartToLocalStorage();
 }
 
-function saveCartToLocalStorage() {
+export function saveCartToLocalStorage() {
   localStorage.setItem("cart", JSON.stringify(cart));
 }
