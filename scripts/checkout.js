@@ -3,6 +3,7 @@ import { cart, updateCart, removeFromCart, getCartQuantity, setQuantityTo, saveC
 import { products, getProduct } from "../data/products.js";
 import { formatCurrency } from "./utils/money.js";
 import { formatDate } from "./utils/date.js";
+import { deliveryOptions } from '../data/deliveryOptions.js';
 
 const today = dayjs();
 
@@ -147,11 +148,14 @@ function renderOrderSummary() {
           // console.log('The cart is rn:');
           // console.log(cart);
           saveCartToLocalStorage();
-          setFinalDeliveryDate(cartItem.productId);
+          // setFinalDeliveryDate(cartItem.productId);
+          setFinalDeliveryDate();
         })
       })
 
-    setFinalDeliveryDate(cartItem.productId);
+    // setFinalDeliveryDate(cartItem.productId);
+    setFinalDeliveryDate();
+
   })
 }
 renderCheckoutQuantity();
@@ -181,20 +185,33 @@ function saveNewQuantity(productId) {
   renderOrderSummary();
 }
 
-function setFinalDeliveryDate(productId) {
-  // doc: reads through all the delivery options of that particular productId on checkout page, checks which option is checked and displays that particular delivery option date on the final delivery date label
-  // productId = 'aaa65ef3-8d6f-4eb3-bc9b-a6ea49047d8f';
-  // console.log(document.querySelector(`.js-delivery-option-input-${productId}`));
-  document.querySelectorAll(`.js-delivery-option-input-${productId}`)
-    .forEach((deliveryOption) => {
-      if(deliveryOption.checked) {
-        // console.log(deliveryOption.dataset.deliveryDays);
-        const deliveryDays = deliveryOption.dataset.deliveryDays;
-        const finalDeliveryDate = document.querySelector(`.js-${deliveryDays}-days-delivery-${productId}`).innerText;
-        document.querySelector(`.js-selected-delivery-date-${productId}`)
-          .innerText = 'Delivery date: ' + finalDeliveryDate;
-      }
-    })
+// function setFinalDeliveryDate(productId) {
+//   // doc: reads through all the delivery options of that particular productId on checkout page, checks which option is checked and displays that particular delivery option date on the final delivery date label
+//   // productId = 'aaa65ef3-8d6f-4eb3-bc9b-a6ea49047d8f';
+//   // console.log(document.querySelector(`.js-delivery-option-input-${productId}`));
+//   document.querySelectorAll(`.js-delivery-option-input-${productId}`)
+//     .forEach((deliveryOption) => {
+//       if(deliveryOption.checked) {
+//         // console.log(deliveryOption.dataset.deliveryDays);
+//         const deliveryDays = deliveryOption.dataset.deliveryDays;
+//         const finalDeliveryDate = document.querySelector(`.js-${deliveryDays}-days-delivery-${productId}`).innerText;
+//         document.querySelector(`.js-selected-delivery-date-${productId}`)
+//           .innerText = 'Delivery date: ' + finalDeliveryDate;
+//       }
+//     })
+// }
+
+function setFinalDeliveryDate() {
+  // console.log(cart);
+  cart.forEach((cartItem) => {
+    // console.log(cartItem.deliveryOption)
+    const { deliveryOption } = cartItem;
+    const { deliveryTime } = deliveryOptions[deliveryOption];
+    // console.log(parseInt(deliveryTime));
+    const finalDeliveryDate = formatDate(today, parseInt(deliveryTime));
+    document.querySelector(`.js-selected-delivery-date-${cartItem.productId}`)
+      .innerText = `Delivery date: ${finalDeliveryDate}`;
+  })
 }
 
 function setDeliveryOptions() {
