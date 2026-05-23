@@ -17,7 +17,7 @@ function renderCheckoutQuantity() {
 function renderOrderSummary() {
   let orderSummaryHTML = '';
   cart.forEach((cartItem) => {
-    console.log("The productId is: ", cartItem.productId);
+    // console.log("The productId is: ", cartItem.productId);
     const product = getProduct(cartItem.productId);
     // console.log(product);
     const productHTML = /* html */ `
@@ -114,14 +114,12 @@ function renderOrderSummary() {
     document.querySelector(`.js-delete-button-${cartItem.productId}`)
       .addEventListener('click', () => {
         removeFromCart(cartItem.productId);
-        renderCheckoutQuantity();
-        renderOrderSummary();
+        renderCheckoutPage();
       });
 
     // update link functionality
     const updateLink = document.querySelector(`.js-update-quantity-link-${cartItem.productId}`);
     updateLink.addEventListener('click', () => {
-      // console.log(updateLink.dataset.productId);
       const productId = updateLink.dataset.productId;
       displayQuantitySelect(productId);
     });
@@ -142,14 +140,10 @@ function renderOrderSummary() {
     document.querySelectorAll(`.js-delivery-option-input-${cartItem.productId}`)
       .forEach((deliveryOption) => {
         deliveryOption.addEventListener('click', () => {
-          // console.log('Hello world' + cartItem.productId);
-          // console.log(deliveryOption.dataset.deliveryOption);
           cartItem.deliveryOption = deliveryOption.dataset.deliveryOption;
-          // console.log('The cart is rn:');
-          // console.log(cart);
           saveCartToLocalStorage();
-          // setFinalDeliveryDate(cartItem.productId);
           setFinalDeliveryDate();
+          renderPaymentSummary();
         })
       })
 
@@ -158,8 +152,73 @@ function renderOrderSummary() {
 
   })
 }
-renderCheckoutQuantity();
-renderOrderSummary();
+renderCheckoutPage();
+
+function renderCheckoutPage() {
+  // doc: fully renders the whole checkout page
+  renderCheckoutQuantity();
+  renderOrderSummary();
+  renderPaymentSummary();
+}
+
+function renderPaymentSummary() {
+  const cartQuantity = getCartQuantity();
+  let productsTotal = 0;
+  let shippingTotal = 0;
+  cart.forEach((cartItem) => {
+    const { productId, quantity, deliveryOption } = cartItem;
+    const { deliveryPrice } = deliveryOptions[deliveryOption];
+    // console.log(deliveryPrice);
+    shippingTotal += deliveryPrice;
+    const product = getProduct(productId);
+    // console.log(product.priceCents);
+    const productTotal = product.priceCents * quantity;
+    // console.log(productTotal);
+    productsTotal += productTotal;
+  })
+  // console.log(shippingTotal);
+  const totalBeforeTax = productsTotal + shippingTotal;
+  // console.log(totalBeforeTax);
+  const tax = totalBeforeTax * 0.1; // 10% tax
+  const orderTotal = totalBeforeTax + tax;
+  // console.log(orderTotal);
+
+  document.querySelector('.payment-summary')
+    .innerHTML = /* html */ `     
+      <div class="payment-summary-title">
+        Order Summary
+      </div>
+
+      <div class="payment-summary-row">
+        <div>Items (${cartQuantity}):</div>
+        <div class="payment-summary-money">$${formatCurrency(productsTotal)}</div>
+      </div>
+
+      <div class="payment-summary-row">
+        <div>Shipping &amp; handling:</div>
+        <div class="payment-summary-money">$${formatCurrency(shippingTotal)}</div>
+      </div>
+
+      <div class="payment-summary-row subtotal-row">
+        <div>Total before tax:</div>
+        <div class="payment-summary-money">$${formatCurrency(totalBeforeTax)}</div>
+      </div>
+
+      <div class="payment-summary-row">
+        <div>Estimated tax (10%):</div>
+        <div class="payment-summary-money">$${formatCurrency(tax)}</div>
+      </div>
+
+      <div class="payment-summary-row total-row">
+        <div>Order total:</div>
+        <div class="payment-summary-money">$${formatCurrency(orderTotal)}</div>
+      </div>
+
+      <button class="place-order-button button-primary">
+        Place your order
+      </button>        
+    `
+}
 
 function displayQuantitySelect(productId) {
   const quantityLabel = document.querySelector(`.js-quantity-label-${productId}`);
@@ -181,8 +240,7 @@ function saveNewQuantity(productId) {
   const quantityToChangeTo = Number(document.querySelector(`.js-update-quantity-input-${productId}`).value);
   if(quantityToChangeTo >= 0 && quantityToChangeTo < 1000)
     setQuantityTo(productId, quantityToChangeTo);
-  renderCheckoutQuantity();
-  renderOrderSummary();
+  renderCheckoutPage();
 }
 
 // function setFinalDeliveryDate(productId) {
