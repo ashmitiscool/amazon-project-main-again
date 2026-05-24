@@ -96,9 +96,13 @@ export function saveCartToLocalStorage() {
 }
 
 export function setDeliveryOptionTo(productId, deliveryOption) {
+  const cartItem = getCartItem(productId);
+  cartItem.deliveryOption = deliveryOption;
+}
+
+function getCartItem(productId) {
   const cartItem = cart.find((cartItem) => {
     return productId == cartItem.productId;
   });
-  // console.log(cartItem);
-  cartItem.deliveryOption = deliveryOption;
+  return cartItem
 }
