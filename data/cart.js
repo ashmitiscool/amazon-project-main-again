@@ -49,7 +49,7 @@ export function updateCart(productId, quantityToAdd) {
     const cartObject = {
       productId,
       quantity: quantityToAdd,
-      deliveryOption: 2
+      deliveryOption: 1
     }
     cart.push(cartObject);
   }
