@@ -1,5 +1,5 @@
 import dayjs from 'https://cdn.jsdelivr.net/npm/dayjs@1/+esm';
-import { cart, updateCart, removeFromCart, getCartQuantity, setQuantityTo, saveCartToLocalStorage } from "../data/cart.js";
+import { cart, updateCart, removeFromCart, getCartQuantity, setQuantityTo, saveCartToLocalStorage, setDeliveryOptionTo } from "../data/cart.js";
 import { products, getProduct } from "../data/products.js";
 import { formatCurrency } from "./utils/money.js";
 import { formatDate } from "./utils/date.js";
@@ -94,9 +94,10 @@ function renderOrderSummary() {
 
     // delivery options / radio buttons functionality
     document.querySelectorAll(`.js-delivery-option-input-${cartItem.productId}`)
-      .forEach((deliveryOption) => {
-        deliveryOption.addEventListener('click', () => {
-          cartItem.deliveryOption = deliveryOption.dataset.deliveryOption;
+      .forEach((deliveryOptionElement) => {
+        deliveryOptionElement.addEventListener('click', () => {
+          // cartItem.deliveryOption = deliveryOptionElement.dataset.deliveryOption;
+          setDeliveryOptionTo(cartItem, deliveryOptionElement.dataset.deliveryOption);
           saveCartToLocalStorage();
           setFinalDeliveryDate();
           renderPaymentSummary();

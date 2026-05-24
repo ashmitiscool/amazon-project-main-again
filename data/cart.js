@@ -94,3 +94,7 @@ export function removeFromCart(productId) {
 export function saveCartToLocalStorage() {
   localStorage.setItem("cart", JSON.stringify(cart));
 }
+
+export function setDeliveryOptionTo(cartItem, deliveryOption) {
+  cartItem.deliveryOption = deliveryOption;
+}
