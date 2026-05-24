@@ -149,7 +149,7 @@ function renderOrderSummary() {
 
     // setFinalDeliveryDate(cartItem.productId);
     setFinalDeliveryDate();
-
+    setDeliveryOptions();
   })
 }
 renderCheckoutPage();
@@ -280,4 +280,3 @@ function setDeliveryOptions() {
       .checked = true;
   });
 }
-setDeliveryOptions()
