@@ -265,8 +265,7 @@ function setFinalDeliveryDate() {
     // console.log(cartItem.deliveryOption)
     const { deliveryOption } = cartItem;
     const { deliveryTime } = deliveryOptions[deliveryOption];
-    // console.log(parseInt(deliveryTime));
-    const finalDeliveryDate = formatDate(today, parseInt(deliveryTime));
+    const finalDeliveryDate = formatDate(today, deliveryTime);
     document.querySelector(`.js-selected-delivery-date-${cartItem.productId}`)
       .innerText = `Delivery date: ${finalDeliveryDate}`;
   })
