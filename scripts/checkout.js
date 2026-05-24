@@ -97,7 +97,7 @@ function renderOrderSummary() {
       .forEach((deliveryOptionElement) => {
         deliveryOptionElement.addEventListener('click', () => {
           // cartItem.deliveryOption = deliveryOptionElement.dataset.deliveryOption;
-          setDeliveryOptionTo(cartItem, deliveryOptionElement.dataset.deliveryOption);
+          setDeliveryOptionTo(cartItem.productId, deliveryOptionElement.dataset.deliveryOption);
           saveCartToLocalStorage();
           setFinalDeliveryDate();
           renderPaymentSummary();

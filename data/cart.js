@@ -95,6 +95,10 @@ export function saveCartToLocalStorage() {
   localStorage.setItem("cart", JSON.stringify(cart));
 }
 
-export function setDeliveryOptionTo(cartItem, deliveryOption) {
+export function setDeliveryOptionTo(productId, deliveryOption) {
+  const cartItem = cart.find((cartItem) => {
+    return productId == cartItem.productId;
+  });
+  // console.log(cartItem);
   cartItem.deliveryOption = deliveryOption;
 }
