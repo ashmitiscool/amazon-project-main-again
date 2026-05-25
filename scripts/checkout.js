@@ -156,20 +156,14 @@ function renderPaymentSummary() {
   cart.forEach((cartItem) => {
     const { productId, quantity, deliveryOption } = cartItem;
     const { deliveryPrice } = deliveryOptions[deliveryOption];
-    // console.log(deliveryPrice);
     shippingTotal += deliveryPrice;
     const product = getProduct(productId);
-    // console.log(product.priceCents);
     const productTotal = product.priceCents * quantity;
-    // console.log(productTotal);
     productsTotal += productTotal;
   })
-  // console.log(shippingTotal);
   const totalBeforeTax = productsTotal + shippingTotal;
-  // console.log(totalBeforeTax);
   const tax = totalBeforeTax * 0.1; // 10% tax
   const orderTotal = totalBeforeTax + tax;
-  // console.log(orderTotal);
 
   document.querySelector('.payment-summary')
     .innerHTML = /* html */ `     
