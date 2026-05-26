@@ -5,14 +5,9 @@ import { formatCurrency } from "../utils/money.js";
 import { formatDate } from "../utils/date.js";
 import { deliveryOptions } from '../../data/deliveryOptions.js';
 import { renderPaymentSummary } from './paymentSummary.js';
+import { renderCheckoutQuantity } from './checkoutHeader.js';
 
 const today = dayjs();
-
-export function renderCheckoutQuantity() {
-  const cartQuantity = getCartQuantity();
-  document.querySelector('.js-return-to-home-link')
-    .innerText = (cartQuantity !== 1) ? `${cartQuantity} items` : `${cartQuantity} item`;
-}
 
 // * generating the html for cart products summary at checkout
 export function renderOrderSummary() {
