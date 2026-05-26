@@ -83,7 +83,6 @@ export function renderOrderSummary() {
       })
     document.querySelector(`.js-update-quantity-input-${cartItem.productId}`)
       .addEventListener('keydown', (e) => {
-        console.log(e.key);
         if(e.key == 'Enter')
           saveNewQuantity(cartItem.productId);
       })
@@ -161,7 +160,6 @@ function displayQuantitySelect(productId) {
 
 function saveNewQuantity(productId) {
   // console.log('working');
-  console.log(document.querySelector(`.js-update-quantity-input-${productId}`).value);
   const quantityToChangeTo = Number(document.querySelector(`.js-update-quantity-input-${productId}`).value);
   if(quantityToChangeTo >= 0 && quantityToChangeTo < 1000)
     setQuantityTo(productId, quantityToChangeTo);
