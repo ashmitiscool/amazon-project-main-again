@@ -161,8 +161,12 @@ function displayQuantitySelect(productId) {
 function saveNewQuantity(productId) {
   // console.log('working');
   const quantityToChangeTo = Number(document.querySelector(`.js-update-quantity-input-${productId}`).value);
-  if(quantityToChangeTo >= 0 && quantityToChangeTo < 1000)
+  if(quantityToChangeTo === 0) {
+    removeFromCart(productId);
+  }
+  else if(quantityToChangeTo > 0 && quantityToChangeTo < 1000) {
     setQuantityTo(productId, quantityToChangeTo);
+  }
   renderCheckoutPage();
 }
 
