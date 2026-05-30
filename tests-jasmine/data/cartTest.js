@@ -1,2 +1,2 @@
-import { updateCart } from "../../data/cart";
+import { addToCart } from "../../data/cart";
 

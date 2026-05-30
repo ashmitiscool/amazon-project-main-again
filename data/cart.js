@@ -29,8 +29,8 @@ export function getCartQuantity() {
   return cartQuantity;
 }
 
-export function updateCart(productId, quantityToAdd) {
-  // doc: updateCart(): For a given productId, read the quantity and update cart accordingly
+export function addToCart(productId, quantityToAdd) {
+  // doc: addToCart(): For a given productId, read the quantity and update cart accordingly
   // doc: add new item to cart if not already in it, else just update the quantity of it.
 
   // * checking if the given product is already in the cart
@@ -57,8 +57,6 @@ export function updateCart(productId, quantityToAdd) {
 }
 
 export function setQuantityTo(productId, targetQuantity) {
-  // doc: updateCart(): For a given productId, read the quantity and set the quantity to that.
-
   // * checking if the given product is already in the cart
   // loop through the cart
   // check if the current cart object's productId is same as the productId being added

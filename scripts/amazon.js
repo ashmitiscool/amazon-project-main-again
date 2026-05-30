@@ -1,4 +1,4 @@
-import {cart, getCartQuantity, updateCart} from "../data/cart.js";
+import {cart, getCartQuantity, addToCart} from "../data/cart.js";
 import {products} from "../data/products.js";
 import {formatCurrency} from "./utils/money.js";
 
@@ -77,8 +77,8 @@ function initializeAddToCartButtons() {
       buttonElement.addEventListener('click', () => {
         const {productId} = buttonElement.dataset;
         const quantityToAdd = document.querySelector(`.js-quantity-select-${productId}`).value;
-        // doc: updateCart(): For a given productId, read the quantity and update cart accordingly
-        updateCart(productId, Number(quantityToAdd));
+        // doc: addToCart(): For a given productId, read the quantity and update cart accordingly
+        addToCart(productId, Number(quantityToAdd));
         // change the cart quantity element above the cart icon to updated cart quantity
         updateCartQuantityElem();
         // display the "Added to cart" toast after product added to cart
