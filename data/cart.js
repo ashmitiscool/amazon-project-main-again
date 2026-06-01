@@ -17,12 +17,12 @@ export function loadFromStorage() {
     {
       productId: 'bc2847e9-5323-403f-b7cf-57fde044a955',
       quantity: 4,
-      deliveryOption: 1
+      deliveryOption: '1'
     },
     {
       productId: 'aaa65ef3-8d6f-4eb3-bc9b-a6ea49047d8f',
       quantity: 3,
-      deliveryOption: 1
+      deliveryOption: '1'
     }
   ];
 }
@@ -55,7 +55,7 @@ export function addToCart(productId, quantityToAdd = 1) {
     const cartObject = {
       productId,
       quantity: quantityToAdd,
-      deliveryOption: 1
+      deliveryOption: '1'
     }
     cart.push(cartObject);
   }
@@ -96,7 +96,7 @@ export function setDeliveryOptionTo(productId, deliveryOption) {
   cartItem.deliveryOption = deliveryOption;
 }
 
-function getCartItem(productId) {
+export function getCartItem(productId) {
   const cartItem = cart.find((cartItem) => {
     return productId == cartItem.productId;
   });

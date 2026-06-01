@@ -1,5 +1,5 @@
 import dayjs from 'https://cdn.jsdelivr.net/npm/dayjs@1/+esm';
-import { cart, removeFromCart, getCartQuantity, setQuantityTo, saveCartToLocalStorage, setDeliveryOptionTo } from "../../data/cart.js";
+import { cart, removeFromCart, getCartQuantity, setQuantityTo, saveCartToLocalStorage, setDeliveryOptionTo, getCartItem } from "../../data/cart.js";
 import { products, getProduct } from "../../data/products.js";
 import { formatCurrency } from "../utils/money.js";
 import { formatDate } from "../utils/date.js";
@@ -13,9 +13,7 @@ const today = dayjs();
 export function renderOrderSummary() {
   let orderSummaryHTML = '';
   cart.forEach((cartItem) => {
-    // console.log("The productId is: ", cartItem.productId);
     const product = getProduct(cartItem.productId);
-    // console.log(product);
     const productHTML = /* html */ `
     <div class="cart-item-container">
       <div class="delivery-date js-selected-delivery-date-${cartItem.productId}">
@@ -61,6 +59,7 @@ export function renderOrderSummary() {
   
   cart.forEach((cartItem) => {
     // render the delivery options for each cartItem
+    // console.log(cartItem)
     renderDeliveryOptions(cartItem.productId);
     // Adding event listeners for delete buttons:
     document.querySelector(`.js-delete-button-${cartItem.productId}`)
@@ -100,11 +99,12 @@ export function renderOrderSummary() {
       })
   })
   setFinalDeliveryDate();
-  setDeliveryOptions();
+  // setDeliveryOptions();
 }
 // renderCheckoutPage();
 
 function renderDeliveryOptions(productId) {
+  const cartItem = getCartItem(productId);
   let deliveryOptionsHTML = /* html */ `
     <div class="delivery-options-title">
       Choose a delivery option:
@@ -117,7 +117,8 @@ function renderDeliveryOptions(productId) {
         <input type="radio"
           class="delivery-option-input js-delivery-option-input-${productId} js-delivery-option-${deliveryOption}-${productId}"
           name="delivery-radio-${productId}"
-          data-delivery-days="${deliveryTime}" data-delivery-option="${deliveryOption}">
+          data-delivery-days="${deliveryTime}" data-delivery-option="${deliveryOption}"
+          ${(cartItem.deliveryOption === deliveryOption) ? 'checked' : ''}>
         <div>
           <div class="delivery-option-date js-${deliveryTime}-days-delivery-${productId}">
             ${formatDate(today, deliveryTime)}
@@ -137,12 +138,7 @@ function renderDeliveryOptions(productId) {
 }
 // renderDeliveryOptions();
 
-// function renderCheckoutPage() {
-//   // doc: fully renders the whole checkout page
-//   renderCheckoutQuantity();
-//   renderOrderSummary();
-//   renderPaymentSummary();
-// }
+
 
 function displayQuantitySelect(productId) {
   const quantityLabel = document.querySelector(`.js-quantity-label-${productId}`);
@@ -159,7 +155,6 @@ function displayQuantitySelect(productId) {
 }
 
 function saveNewQuantity(productId) {
-  // console.log('working');
   const quantityToChangeTo = Number(document.querySelector(`.js-update-quantity-input-${productId}`).value);
   if(quantityToChangeTo === 0) {
     removeFromCart(productId);
@@ -171,22 +166,13 @@ function saveNewQuantity(productId) {
 }
 
 function setFinalDeliveryDate() {
-  // console.log(cart);
   cart.forEach((cartItem) => {
-    // console.log(cartItem.deliveryOption)
     const { deliveryOption } = cartItem;
     const { deliveryTime } = deliveryOptions[deliveryOption];
     const finalDeliveryDate = formatDate(today, deliveryTime);
     document.querySelector(`.js-selected-delivery-date-${cartItem.productId}`)
       .innerText = `Delivery date: ${finalDeliveryDate}`;
   })
-}
-
-function setDeliveryOptions() {
-  cart.forEach((cartItem) => {
-    document.querySelector(`.js-delivery-option-${cartItem.deliveryOption}-${cartItem.productId}`)
-      .checked = true;
-  });
 }
 
 function renderCheckoutPage() {
