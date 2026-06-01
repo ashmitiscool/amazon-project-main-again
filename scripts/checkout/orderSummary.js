@@ -47,7 +47,9 @@ export function renderOrderSummary() {
           </div>
         </div>
 
-        <div class="delivery-options js-delivery-options-${cartItem.productId}"></div>
+        <div class="delivery-options js-delivery-options-${cartItem.productId}">
+          ${renderDeliveryOptions(cartItem.productId)}
+        </div>
       </div>
     </div>
     `;
@@ -58,9 +60,6 @@ export function renderOrderSummary() {
   document.querySelector('.order-summary').innerHTML = orderSummaryHTML;
   
   cart.forEach((cartItem) => {
-    // render the delivery options for each cartItem
-    // console.log(cartItem)
-    renderDeliveryOptions(cartItem.productId);
     // Adding event listeners for delete buttons:
     document.querySelector(`.js-delete-button-${cartItem.productId}`)
       .addEventListener('click', () => {
@@ -99,7 +98,6 @@ export function renderOrderSummary() {
       })
   })
   setFinalDeliveryDate();
-  // setDeliveryOptions();
 }
 // renderCheckoutPage();
 
@@ -133,8 +131,7 @@ function renderDeliveryOptions(productId) {
     `
     deliveryOptionsHTML += deliveryOptionHTML;
   })
-  document.querySelector(`.js-delivery-options-${productId}`)
-    .innerHTML = deliveryOptionsHTML;
+  return deliveryOptionsHTML;
 }
 // renderDeliveryOptions();
 
