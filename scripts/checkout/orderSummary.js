@@ -17,7 +17,7 @@ export function renderOrderSummary() {
     const productHTML = /* html */ `
     <div class="cart-item-container">
       <div class="delivery-date js-selected-delivery-date-${cartItem.productId}">
-        Delivery date: Tuesday, June 21
+        ${setFinalDeliveryDate(cartItem)}
       </div>
 
       <div class="cart-item-details-grid">
@@ -92,12 +92,12 @@ export function renderOrderSummary() {
           // cartItem.deliveryOption = deliveryOptionElement.dataset.deliveryOption;
           setDeliveryOptionTo(cartItem.productId, deliveryOptionElement.dataset.deliveryOption);
           saveCartToLocalStorage();
-          setFinalDeliveryDate();
-          renderPaymentSummary();
+          // setFinalDeliveryDate();
+          renderCheckoutPage();
         })
       })
   })
-  setFinalDeliveryDate();
+  // setFinalDeliveryDate();
 }
 // renderCheckoutPage();
 
@@ -162,14 +162,12 @@ function saveNewQuantity(productId) {
   renderCheckoutPage();
 }
 
-function setFinalDeliveryDate() {
-  cart.forEach((cartItem) => {
-    const { deliveryOption } = cartItem;
-    const { deliveryTime } = deliveryOptions[deliveryOption];
-    const finalDeliveryDate = formatDate(today, deliveryTime);
-    document.querySelector(`.js-selected-delivery-date-${cartItem.productId}`)
-      .innerText = `Delivery date: ${finalDeliveryDate}`;
-  })
+function setFinalDeliveryDate(cartItem) {  
+  const { deliveryOption } = cartItem;
+  const { deliveryTime } = deliveryOptions[deliveryOption];
+  const finalDeliveryDate = formatDate(today, deliveryTime);
+  return `Delivery date: ${finalDeliveryDate}`;
+  
 }
 
 function renderCheckoutPage() {
