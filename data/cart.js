@@ -9,18 +9,24 @@
  */
 
 // cart format: productId, quantity
-export const cart = JSON.parse(localStorage.getItem("cart")) ?? [
-  {
-    productId: 'bc2847e9-5323-403f-b7cf-57fde044a955',
-    quantity: 4,
-    deliveryOption: 1
-  },
-  {
-    productId: 'aaa65ef3-8d6f-4eb3-bc9b-a6ea49047d8f',
-    quantity: 3,
-    deliveryOption: 1
-  }
-];
+export let cart;
+loadFromStorage();
+
+export function loadFromStorage() {
+  cart = JSON.parse(localStorage.getItem("cart")) ?? [
+    {
+      productId: 'bc2847e9-5323-403f-b7cf-57fde044a955',
+      quantity: 4,
+      deliveryOption: 1
+    },
+    {
+      productId: 'aaa65ef3-8d6f-4eb3-bc9b-a6ea49047d8f',
+      quantity: 3,
+      deliveryOption: 1
+    }
+  ];
+}
+
 export function getCartQuantity() {
   let cartQuantity = 0;
   cart.forEach((cartObj) => {
@@ -29,7 +35,7 @@ export function getCartQuantity() {
   return cartQuantity;
 }
 
-export function addToCart(productId, quantityToAdd) {
+export function addToCart(productId, quantityToAdd = 1) {
   // doc: addToCart(): For a given productId, read the quantity and update cart accordingly
   // doc: add new item to cart if not already in it, else just update the quantity of it.
 
@@ -44,7 +50,7 @@ export function addToCart(productId, quantityToAdd) {
       cartObject.quantity += quantityToAdd;
     }
   });
-  // if not already in the cart
+  // if not already in the cart (adding new product to cart)
   if(!isAlreadyInCart) {
     const cartObject = {
       productId,
