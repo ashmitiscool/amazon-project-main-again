@@ -15,7 +15,7 @@ export function renderOrderSummary() {
   cart.forEach((cartItem) => {
     const product = getProduct(cartItem.productId);
     const productHTML = /* html */ `
-    <div class="cart-item-container">
+    <div class="cart-item-container js-cart-item-container">
       <div class="delivery-date js-selected-delivery-date-${cartItem.productId}">
         ${setFinalDeliveryDate(cartItem)}
       </div>
@@ -55,7 +55,6 @@ export function renderOrderSummary() {
     `;
     orderSummaryHTML += productHTML;
   });
-  // console.log(orderSummaryHTML);
   // * Rendering the order summary
   document.querySelector('.order-summary').innerHTML = orderSummaryHTML;
   
@@ -89,7 +88,6 @@ export function renderOrderSummary() {
     document.querySelectorAll(`.js-delivery-option-input-${cartItem.productId}`)
       .forEach((deliveryOptionElement) => {
         deliveryOptionElement.addEventListener('click', () => {
-          // cartItem.deliveryOption = deliveryOptionElement.dataset.deliveryOption;
           setDeliveryOptionTo(cartItem.productId, deliveryOptionElement.dataset.deliveryOption);
           saveCartToLocalStorage();
           // setFinalDeliveryDate();
