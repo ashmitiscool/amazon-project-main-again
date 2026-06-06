@@ -9,23 +9,18 @@ describe('Test suite: renderOrderSummary()', () => {
     productId2 = 'aaa65ef3-8d6f-4eb3-bc9b-a6ea49047d8f';
 
     spyOn(localStorage, 'setItem');
-    spyOn(localStorage, 'getItem').and.callFake((key) => {
-      if(key === 'cart') {
-        return JSON.stringify([
-          {
-            productId: productId1,
-            quantity: 4,
-            deliveryOption: '1'
-          },
-          {
-            productId: productId2,
-            quantity: 3,
-            deliveryOption: '1'
-          }
-        ]);
+    cart.cartItems = [
+      {
+        productId: productId1,
+        quantity: 4,
+        deliveryOption: '1'
+      },
+      {
+        productId: productId2,
+        quantity: 3,
+        deliveryOption: '1'
       }
-    })
-    cart.loadFromStorage();
+    ]
 
     document.querySelector('.js-test-container')
       .innerHTML = /* html */ `
