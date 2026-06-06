@@ -1,6 +1,6 @@
-import {cart, getCartQuantity, addToCart} from "../data/cart.js";
-import {products} from "../data/products.js";
-import {formatCurrency} from "./utils/money.js";
+import { cart } from "../data/cart-class.js";
+import { products } from "../data/products.js";
+import { formatCurrency } from "./utils/money.js";
 
 let addedToCartTimeoutIdObj = {}; // {productId: timeoutId}
 
@@ -85,7 +85,7 @@ function initializeAddToCartButtons() {
         const {productId} = buttonElement.dataset;
         const quantityToAdd = document.querySelector(`.js-quantity-select-${productId}`).value;
         // doc: addToCart(): For a given productId, read the quantity and update cart accordingly
-        addToCart(productId, Number(quantityToAdd));
+        cart.addToCart(productId, Number(quantityToAdd));
         // change the cart quantity element above the cart icon to updated cart quantity
         updateCartQuantityElem();
         // display the "Added to cart" toast after product added to cart
@@ -110,7 +110,7 @@ function displayAddedToast(productId) {
 
 function updateCartQuantityElem() {
   const cartQuantityLabelElem = document.querySelector('.js-cart-quantity');
-  const currentCartQuantity = getCartQuantity();
+  const currentCartQuantity = cart.getCartQuantity();
   if(currentCartQuantity != 0)
     cartQuantityLabelElem.innerText = currentCartQuantity;
   else

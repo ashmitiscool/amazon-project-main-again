@@ -1,4 +1,4 @@
-import { loadFromStorage, cart } from "../../data/cart.js";
+import { cart } from "../../data/cart-class.js";
 import { renderAmazonHomePage } from "../scripts/amazon.js";
 import { products } from "../data/products.js";
 
@@ -10,7 +10,7 @@ describe('Test suite: renderAmazonHomePage()', () => {
         return JSON.stringify([]);
       }
     })
-    loadFromStorage();
+    cart.loadFromStorage();
 
     document.querySelector('.js-test-container')
       .innerHTML = /* html */ `

@@ -10,16 +10,16 @@
 
 // cart format: productId, quantity
 
-class Cart {
+export class Cart {
   cartItems;
   #localStorageKey;
 
   constructor(localStorageKey) {
     this.#localStorageKey = localStorageKey;
-    this.#loadFromStorage();
+    this.loadFromStorage();
   }
 
-  #loadFromStorage() {
+  loadFromStorage() {
     this.cartItems = JSON.parse(localStorage.getItem(this.#localStorageKey)) ?? [
       {
         productId: 'bc2847e9-5323-403f-b7cf-57fde044a955',
@@ -32,6 +32,10 @@ class Cart {
         deliveryOption: '1'
       }
     ];
+  }
+
+  getCartItems() {
+    return this.cartItems;
   }
 
   saveCartToLocalStorage() {
@@ -108,11 +112,4 @@ class Cart {
     cartItem.deliveryOption = deliveryOption;
   }
 }
-
-const normalCart = new Cart('normal-cart');
-const businessCart = new Cart('business-cart');
-
-normalCart.addToCart('54e0eccd-8f36-462b-b68a-8182611d9add', 9);
-
-console.log(normalCart)
-console.log(businessCart)
+export const cart = new Cart('cart');

@@ -1,5 +1,5 @@
 import { renderOrderSummary } from "../../scripts/checkout/orderSummary.js";
-import { loadFromStorage, cart } from "../../data/cart.js";
+import { cart } from "../../data/cart-class.js";
 
 
 describe('Test suite: renderOrderSummary()', () => {
@@ -25,7 +25,7 @@ describe('Test suite: renderOrderSummary()', () => {
         ]);
       }
     })
-    loadFromStorage();
+    cart.loadFromStorage();
 
     document.querySelector('.js-test-container')
       .innerHTML = /* html */ `
@@ -64,6 +64,6 @@ describe('Test suite: renderOrderSummary()', () => {
       document.querySelectorAll('.js-cart-item-container').length
     ).toEqual(1);
 
-    expect(cart.length).toEqual(1);    
+    expect(cart.cartItems.length).toEqual(1);    
   })
 })

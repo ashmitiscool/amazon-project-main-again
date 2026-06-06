@@ -1,4 +1,4 @@
-import { addToCart, cart, loadFromStorage} from "../../data/cart.js";
+import { cart } from "../../data/cart-class.js";
 
 describe('Test suite: addToCart()', () => {
   it('adds existing product in the cart', () => {
@@ -11,13 +11,13 @@ describe('Test suite: addToCart()', () => {
           deliveryOption: 1
         }]);
     })
-    loadFromStorage();
+    cart.loadFromStorage();
 
-    addToCart('9b2d6a5e-1c73-4f88-a2b4-6e1c9d7f0a35');
-    expect(cart.length).toEqual(1);
+    cart.addToCart('9b2d6a5e-1c73-4f88-a2b4-6e1c9d7f0a35');
+    expect(cart.cartItems.length).toEqual(1);
     expect(localStorage.setItem).toHaveBeenCalledTimes(1);
-    expect(cart[0].productId).toEqual("9b2d6a5e-1c73-4f88-a2b4-6e1c9d7f0a35");
-    expect(cart[0].quantity).toEqual(2);
+    expect(cart.cartItems[0].productId).toEqual("9b2d6a5e-1c73-4f88-a2b4-6e1c9d7f0a35");
+    expect(cart.cartItems[0].quantity).toEqual(2);
 
   });
   it('adds new product in the cart', () => {
@@ -26,12 +26,12 @@ describe('Test suite: addToCart()', () => {
       if(key === 'cart')
         return JSON.stringify([]);
     })
-    loadFromStorage();
+    cart.loadFromStorage();
 
-    addToCart('9b2d6a5e-1c73-4f88-a2b4-6e1c9d7f0a35');
-    expect(cart.length).toEqual(1);
+    cart.addToCart('9b2d6a5e-1c73-4f88-a2b4-6e1c9d7f0a35');
+    expect(cart.cartItems.length).toEqual(1);
     expect(localStorage.setItem).toHaveBeenCalledTimes(1);
-    expect(cart[0].productId).toEqual("9b2d6a5e-1c73-4f88-a2b4-6e1c9d7f0a35");
-    expect(cart[0].quantity).toEqual(1);
+    expect(cart.cartItems[0].productId).toEqual("9b2d6a5e-1c73-4f88-a2b4-6e1c9d7f0a35");
+    expect(cart.cartItems[0].quantity).toEqual(1);
   });
 })

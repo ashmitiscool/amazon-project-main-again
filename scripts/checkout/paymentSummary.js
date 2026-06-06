@@ -1,15 +1,13 @@
-import { getCartQuantity } from "../../data/cart.js";
 import { getProduct } from "../../data/products.js";
 import { formatCurrency } from "../utils/money.js";
-import { cart } from "../../data/cart.js";
+import { cart } from "../../data/cart-class.js";
 import { deliveryOptions } from '../../data/deliveryOptions.js';
 
-
 export function renderPaymentSummary() {
-  const cartQuantity = getCartQuantity();
+  const cartQuantity = cart.getCartQuantity();
   let productsTotal = 0;
   let shippingTotal = 0;
-  cart.forEach((cartItem) => {
+  cart.getCartItems().forEach((cartItem) => {
     const { productId, quantity, deliveryOption } = cartItem;
     const { deliveryPrice } = deliveryOptions[deliveryOption];
     shippingTotal += deliveryPrice;

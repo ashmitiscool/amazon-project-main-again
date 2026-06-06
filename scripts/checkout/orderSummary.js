@@ -1,5 +1,5 @@
 import dayjs from 'https://cdn.jsdelivr.net/npm/dayjs@1/+esm';
-import { cart, removeFromCart, getCartQuantity, setQuantityTo, saveCartToLocalStorage, setDeliveryOptionTo, getCartItem } from "../../data/cart.js";
+import { cart } from '../../data/cart-class.js';
 import { products, getProduct } from "../../data/products.js";
 import { formatCurrency } from "../utils/money.js";
 import { formatDate } from "../utils/date.js";
@@ -12,7 +12,7 @@ const today = dayjs();
 // * generating the html for cart products summary at checkout
 export function renderOrderSummary() {
   let orderSummaryHTML = '';
-  cart.forEach((cartItem) => {
+  cart.getCartItems().forEach((cartItem) => {
     const product = getProduct(cartItem.productId);
     const productHTML = /* html */ `
     <div class="cart-item-container js-cart-item-container">
@@ -58,11 +58,11 @@ export function renderOrderSummary() {
   // * Rendering the order summary
   document.querySelector('.order-summary').innerHTML = orderSummaryHTML;
   
-  cart.forEach((cartItem) => {
+  cart.getCartItems().forEach((cartItem) => {
     // Adding event listeners for delete buttons:
     document.querySelector(`.js-delete-button-${cartItem.productId}`)
       .addEventListener('click', () => {
-        removeFromCart(cartItem.productId);
+        cart.removeFromCart(cartItem.productId);
         renderCheckoutPage();
       });
 
@@ -88,8 +88,8 @@ export function renderOrderSummary() {
     document.querySelectorAll(`.js-delivery-option-input-${cartItem.productId}`)
       .forEach((deliveryOptionElement) => {
         deliveryOptionElement.addEventListener('click', () => {
-          setDeliveryOptionTo(cartItem.productId, deliveryOptionElement.dataset.deliveryOption);
-          saveCartToLocalStorage();
+          cart.setDeliveryOptionTo(cartItem.productId, deliveryOptionElement.dataset.deliveryOption);
+          cart.saveCartToLocalStorage();
           // setFinalDeliveryDate();
           renderCheckoutPage();
         })
@@ -100,7 +100,7 @@ export function renderOrderSummary() {
 // renderCheckoutPage();
 
 function renderDeliveryOptions(productId) {
-  const cartItem = getCartItem(productId);
+  const cartItem = cart.getCartItem(productId);
   let deliveryOptionsHTML = /* html */ `
     <div class="delivery-options-title">
       Choose a delivery option:
@@ -152,10 +152,10 @@ function displayQuantitySelect(productId) {
 function saveNewQuantity(productId) {
   const quantityToChangeTo = Number(document.querySelector(`.js-update-quantity-input-${productId}`).value);
   if(quantityToChangeTo === 0) {
-    removeFromCart(productId);
+    cart.removeFromCart(productId);
   }
   else if(quantityToChangeTo > 0 && quantityToChangeTo < 1000) {
-    setQuantityTo(productId, quantityToChangeTo);
+    cart.setQuantityTo(productId, quantityToChangeTo);
   }
   renderCheckoutPage();
 }
