@@ -66,6 +66,7 @@ class Appliance extends Product {
   }
 }
 
+/*
 export const products = [
   {
     id: "9b2d6a5e-1c73-4f88-a2b4-6e1c9d7f0a35",
@@ -772,6 +773,30 @@ export const products = [
   }
   return new Product(productDetails);
 });
+*/
+
+export let products = [];
+export function loadProducts(callback) {
+  const xhr = new XMLHttpRequest();
+
+  xhr.addEventListener('load', () => {
+    products = JSON.parse(xhr.response).map((productDetails) => {
+      if(productDetails.type === 'clothing') {
+        return new Clothing(productDetails);
+      } else if(productDetails.type === 'appliance') {
+        return new Appliance(productDetails);
+      }
+      return new Product(productDetails);
+    });
+
+    console.log('load products');
+    callback(); // after loading the products from backend, run callback
+    // callback can be for rendering HTML on the page
+  })
+
+  xhr.open('GET', 'https://supersimplebackend.dev/products')
+  xhr.send();
+}
 
 /** Function which takes id as input and returns the matching product object */
 export function getProduct(id) {
