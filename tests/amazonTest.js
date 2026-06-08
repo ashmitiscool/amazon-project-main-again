@@ -1,9 +1,14 @@
 import { cart } from "../../data/cart-class.js";
 import { renderAmazonHomePage } from "../scripts/amazon.js";
-import { products } from "../data/products.js";
+import { products, loadProducts } from "../data/products.js";
 
 describe('Test suite: renderAmazonHomePage()', () => {
   let productId1, productId2;
+
+  beforeAll((done) => {
+    loadProducts(done);    
+  })
+
   beforeEach(() => {
     productId1 = 'bc2847e9-5323-403f-b7cf-57fde044a955';
     productId2 = 'aaa65ef3-8d6f-4eb3-bc9b-a6ea49047d8f';
