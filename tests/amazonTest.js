@@ -1,12 +1,14 @@
 import { cart } from "../../data/cart-class.js";
 import { renderAmazonHomePage } from "../scripts/amazon.js";
-import { products, loadProducts } from "../data/products.js";
+import { products, loadProductsFetch } from "../data/products.js";
 
 describe('Test suite: renderAmazonHomePage()', () => {
   let productId1, productId2;
 
   beforeAll((done) => {
-    loadProducts(done);    
+    loadProductsFetch().then(() => {
+      done();
+    })
   })
 
   beforeEach(() => {

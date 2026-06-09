@@ -1,12 +1,14 @@
 import { renderOrderSummary } from "../../scripts/checkout/orderSummary.js";
 import { cart } from "../../data/cart-class.js";
-import { loadProducts } from "../../data/products.js";
+import { loadProductsFetch } from "../../data/products.js";
 
 describe('Test suite: renderOrderSummary()', () => {
   let productId1, productId2;
 
   beforeAll((done) => {
-    loadProducts(done);    
+    loadProductsFetch().then(() => {
+      done();
+    })
   })
 
   beforeEach(() => {
