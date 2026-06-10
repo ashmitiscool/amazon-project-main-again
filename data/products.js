@@ -794,6 +794,10 @@ export function loadProducts(callback) {
     // callback can be for rendering HTML on the page
   })
 
+  xhr.addEventListener('error', (error) => {
+    console.log('An error occurred, please try again.');
+  })
+
   xhr.open('GET', 'https://supersimplebackend.dev/products')
   xhr.send();
 }
@@ -814,6 +818,9 @@ export function loadProductsFetch() {
       });
 
       console.log('load products');
+    })
+    .catch((error) => {
+      console.log('An error occurred, please try again.');
     })
   return promise;  
 }
