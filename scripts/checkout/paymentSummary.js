@@ -2,6 +2,7 @@ import { getProduct } from "../../data/products.js";
 import { formatCurrency } from "../utils/money.js";
 import { cart } from "../../data/cart-class.js";
 import { deliveryOptions } from '../../data/deliveryOptions.js';
+import { orders } from "../../data/orders.js";
 
 export function renderPaymentSummary() {
   const cartQuantity = cart.getCartQuantity();
@@ -50,8 +51,37 @@ export function renderPaymentSummary() {
         <div class="payment-summary-money">$${formatCurrency(orderTotal)}</div>
       </div>
 
-      <button class="place-order-button button-primary">
+      <button class="place-order-button js-place-order-button button-primary">
         Place your order
       </button>        
     `
+
+  document.querySelector('.js-place-order-button')
+    .addEventListener('click', async () => {
+      // console.log('convert this to an order!');
+      // refer https://supersimplebackend.dev/documentation#post-orders
+      const cartJSON = {
+        cart: cart
+      }
+
+      try {
+        const response = await fetch('https://supersimplebackend.dev/orders', {
+          method: 'POST',
+          headers: {
+            'Content-Type': 'application/json'
+          },
+          body: JSON.stringify(cartJSON)
+        })
+        const order = await response.json();
+        orders.addOrder(order);
+
+        console.log('orders is');
+        console.log(orders);
+      }
+      catch(err) {
+        console.log('Error in posting order');
+      }
+
+      window.location.href = 'orders.html';
+    })
 }
