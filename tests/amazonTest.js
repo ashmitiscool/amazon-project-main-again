@@ -5,10 +5,8 @@ import { products, loadProductsFetch } from "../data/products.js";
 describe('Test suite: renderAmazonHomePage()', () => {
   let productId1, productId2;
 
-  beforeAll((done) => {
-    loadProductsFetch().then(() => {
-      done();
-    })
+  beforeAll(async () => {
+    await loadProductsFetch();
   })
 
   beforeEach(() => {

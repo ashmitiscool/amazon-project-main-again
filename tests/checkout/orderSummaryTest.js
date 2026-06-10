@@ -5,10 +5,8 @@ import { loadProductsFetch } from "../../data/products.js";
 describe('Test suite: renderOrderSummary()', () => {
   let productId1, productId2;
 
-  beforeAll((done) => {
-    loadProductsFetch().then(() => {
-      done();
-    })
+  beforeAll(async () => {
+    await loadProductsFetch();
   })
 
   beforeEach(() => {
