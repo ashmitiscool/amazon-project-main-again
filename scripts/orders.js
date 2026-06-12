@@ -44,12 +44,19 @@ document.querySelector('.js-orders-grid')
 document.querySelectorAll('.js-buy-again-button')
   .forEach((buyButton) => {
     buyButton.addEventListener('click', () => {
-      // console.log(buyButton.dataset.productId);
-      // console.log(buyButton.dataset.quantity);
       const { productId } = buyButton.dataset;
+      const originalHTML = buyButton.innerHTML;
+
       cart.addToCart(productId);
       updateCartQuantityElem();
-      console.log('Added to cart');
+
+      buyButton.innerHTML = `
+        <span class="buy-again-message">✔ Added</span>
+      `;
+
+      setTimeout(() => {
+        buyButton.innerHTML = originalHTML;
+      }, 2000);
     });
   })
 
