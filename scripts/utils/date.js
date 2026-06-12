@@ -6,3 +6,11 @@ export function formatDate(dayJS, days = 0) {
   // console.log('formatDate() called');
   return dayJS.add(days,'day').format('dddd, MMMM D');
 }
+
+export function formatDateFromString(date) {
+  return formatDate(dayjs(date));
+}
+
+export function getDayJSObj(dateString) {
+  return dayjs(dateString);
+}

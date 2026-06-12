@@ -1,4 +1,25 @@
 import { formatCurrency } from "../scripts/utils/money.js";
+
+/** Example product object:
+ 
+  {
+    id: "9b2d6a5e-1c73-4f88-a2b4-6e1c9d7f0a35",
+    image: "images/products/backpack.jpg",
+    name: "Casual Travel Laptop Backpack",
+    rating: {
+      stars: 4,
+      count: 129
+    },
+    priceCents: 2110,
+    keywords: [
+      "bag",
+      "backpack",
+      "pack"
+    ]
+  }
+
+ */
+
 class Product {
   id;
   image;
@@ -824,9 +845,6 @@ export function loadProductsFetch() {
     })
   return promise;  
 }
-// loadProductsFetch().then(() => {
-//   console.log('next step');
-// })
 
 /** Function which takes id as input and returns the matching product object */
 export function getProduct(id) {
