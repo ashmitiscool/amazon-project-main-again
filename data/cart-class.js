@@ -107,6 +107,11 @@ export class Cart {
     this.saveCartToLocalStorage();
   }
 
+  clearCart() {
+    this.cartItems.length = 0;
+    this.saveCartToLocalStorage();
+  }
+
   setDeliveryOptionTo(productId, deliveryOption) {
     const cartItem = this.getCartItem(productId);
     cartItem.deliveryOption = deliveryOption;

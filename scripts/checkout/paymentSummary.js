@@ -75,13 +75,14 @@ export function renderPaymentSummary() {
         const order = await response.json();
         orders.addOrder(order);
 
-        console.log('orders is');
-        console.log(orders);
+        // console.log('orders is');
+        // console.log(orders);
+
+        cart.clearCart();
+        window.location.href = 'orders.html';
       }
       catch(err) {
         console.log('Error in posting order');
-      }
-
-      window.location.href = 'orders.html';
+      }      
     })
 }
