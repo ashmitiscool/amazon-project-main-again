@@ -19,7 +19,7 @@
     <link rel="stylesheet" href="styles/pages/amazon.css">
   </head>
   <body>
-    <div class="amazon-header">
+    <div class="amazon-header js-amazon-header">
       <div class="amazon-header-left-section">
         <a href="amazon.html" class="header-link">
           <img class="amazon-logo"
@@ -45,7 +45,7 @@
 
         <a class="cart-link header-link" href="checkout.html">
           <img class="cart-icon" src="images/icons/cart-icon.png">
-          <div class="cart-quantity js-cart-quantity">0</div>
+          <div class="cart-quantity js-cart-quantity"></div>
           <div class="cart-text">Cart</div>
         </a>
       </div>
@@ -56,8 +56,10 @@
       </div>
     </div>
     <script type="module">
-      import { initAmazonPage } from './scripts/amazon.js';
-      initAmazonPage(); 
+      import { renderAmazonHomePage } from './scripts/amazon.js';
+      import { renderAmazonHeader } from './scripts/header.js'
+      renderAmazonHeader();
+      renderAmazonHomePage();
     </script>
   </body>
 </html>

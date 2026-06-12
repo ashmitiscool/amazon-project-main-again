@@ -4,19 +4,9 @@ import { formatCurrency } from "./utils/money.js";
 
 let addedToCartTimeoutIdObj = {}; // {productId: timeoutId}
 
-// called from script tag in amazon.html (entry point to the site)
-export function initAmazonPage() {
-  loadProductsFetch().then(() => {
-    renderAmazonHomePage();
-    updateCartQuantityElem();
-  })
-  // loadProducts(() => {
-  //   renderAmazonHomePage();
-  //   updateCartQuantityElem();
-  // })
-}
+export async function renderAmazonHomePage() {
+  await loadProductsFetch();
 
-export function renderAmazonHomePage() {
   let productsHTML = '';
 
   // building productsHTML
