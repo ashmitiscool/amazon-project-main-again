@@ -34,3 +34,12 @@ export function renderAmazonHeader() {
       </div>    
     `
 }
+
+export function updateCartQuantityElem() {
+  const cartQuantityLabelElem = document.querySelector('.js-cart-quantity');
+  const currentCartQuantity = cart.getCartQuantity();
+  if(currentCartQuantity != 0)
+    cartQuantityLabelElem.innerText = currentCartQuantity;
+  else
+    cartQuantityLabelElem.innerText = '';
+}

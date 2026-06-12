@@ -1,6 +1,7 @@
 import { cart } from "../data/cart-class.js";
 import { products, loadProductsFetch } from "../data/products.js";
 import { formatCurrency } from "./utils/money.js";
+import { updateCartQuantityElem } from "./header.js";
 
 let addedToCartTimeoutIdObj = {}; // {productId: timeoutId}
 
@@ -103,13 +104,4 @@ function displayAddedToast(productId) {
       .classList.remove('opacity1');
   }, 2000)
 
-}
-
-function updateCartQuantityElem() {
-  const cartQuantityLabelElem = document.querySelector('.js-cart-quantity');
-  const currentCartQuantity = cart.getCartQuantity();
-  if(currentCartQuantity != 0)
-    cartQuantityLabelElem.innerText = currentCartQuantity;
-  else
-    cartQuantityLabelElem.innerText = '';
 }

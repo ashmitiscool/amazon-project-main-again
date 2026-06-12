@@ -2,6 +2,10 @@ import { orders } from "../data/orders.js";
 import { formatCurrency } from "./utils/money.js";
 import { formatDateFromString } from "./utils/date.js";
 import { loadProductsFetch, getProduct } from "../data/products.js";
+import { cart } from "../data/cart-class.js";
+import { renderAmazonHeader, updateCartQuantityElem } from "./header.js";
+
+renderAmazonHeader();
 
 await loadProductsFetch();
 
@@ -37,6 +41,18 @@ orders.allOrders.forEach((order) => {
 document.querySelector('.js-orders-grid')
   .innerHTML = ordersHTML;
 
+document.querySelectorAll('.js-buy-again-button')
+  .forEach((buyButton) => {
+    buyButton.addEventListener('click', () => {
+      // console.log(buyButton.dataset.productId);
+      // console.log(buyButton.dataset.quantity);
+      const { productId } = buyButton.dataset;
+      cart.addToCart(productId);
+      updateCartQuantityElem();
+      console.log('Added to cart');
+    });
+  })
+
 function orderDetailsGridHTML(products) {
   let productsHTML = '';
   products.forEach((product) => {
@@ -57,7 +73,7 @@ function orderDetailsGridHTML(products) {
         <div class="product-quantity">
           Quantity: ${product.quantity}
         </div>
-        <button class="buy-again-button button-primary">
+        <button class="buy-again-button js-buy-again-button button-primary" data-product-id=${product.productId}>
           <img class="buy-again-icon" src="images/icons/buy-again.png">
           <span class="buy-again-message">Buy it again</span>
         </button>
