@@ -61,7 +61,11 @@ export function renderPaymentSummary() {
       // console.log('convert this to an order!');
       // refer https://supersimplebackend.dev/documentation#post-orders
       const cartJSON = {
-        cart: cart
+        cart: cart.getCartItems().map(({ productId, quantity, deliveryOption }) => ({
+          productId,
+          quantity,
+          deliveryOptionId: deliveryOption
+        }))
       }
 
       try {
