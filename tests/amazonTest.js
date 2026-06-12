@@ -72,6 +72,5 @@ describe('Test suite: renderAmazonHomePage()', () => {
     expect(priceElement.textContent.trim()).toBe(firstProduct.getPrice());
     expect(quantitySelect).not.toBeNull();
     expect(firstProductButton.dataset.productId).toBe(firstProduct.id);
-    expect(firstProductButton.dataset.productName).toBe(firstProduct.name);
   });
 })

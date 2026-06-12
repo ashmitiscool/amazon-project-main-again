@@ -68,7 +68,7 @@ export function renderAmazonHomePage() {
           Added
         </div>
 
-        <button class="add-to-cart-button button-primary js-add-to-cart-button" data-product-id='${product.id}' data-product-name='${product.name}'>
+        <button class="add-to-cart-button button-primary js-add-to-cart-button" data-product-id='${product.id}'>
           Add to Cart
         </button>
       </div>
