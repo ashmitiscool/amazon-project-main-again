@@ -9,7 +9,7 @@ describe('Test suite: renderAmazonHomePage()', () => {
     await loadProductsFetch();
   })
 
-  beforeEach(() => {
+  beforeEach(async () => {
     productId1 = 'bc2847e9-5323-403f-b7cf-57fde044a955';
     productId2 = 'aaa65ef3-8d6f-4eb3-bc9b-a6ea49047d8f';
 
@@ -32,7 +32,7 @@ describe('Test suite: renderAmazonHomePage()', () => {
         <div class="js-products-grid"></div>
       `
 
-    renderAmazonHomePage();
+    await renderAmazonHomePage();
   })
 
   afterEach(() => {
