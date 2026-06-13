@@ -40,3 +40,16 @@ class Orders {
   }
 }
 export const orders = new Orders();
+
+export function getOrder(orderId) {
+  return orders.allOrders.find((order) => {
+    return order.id === orderId;
+  })
+}
+
+export function getOrderProduct(orderId, productId) {
+  const order = getOrder(orderId);
+  return order.products.find((product) => {
+    return product.productId === productId;
+  })
+}
