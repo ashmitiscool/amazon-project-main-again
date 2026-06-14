@@ -7,11 +7,26 @@ let addedToCartTimeoutIdObj = {}; // {productId: timeoutId}
 
 export async function renderAmazonHomePage() {
   await loadProductsFetch();
+  let filteredProducts = products;
+  const params = new URLSearchParams(window.location.search);
+  const searchValue = params.get('search');
+  if(searchValue) {
+    // filtering the products to the search params
+    filteredProducts = products.filter((productDetails) => {
+      const productNameLC = productDetails.name.toLowerCase();
+      const searchValueLC = searchValue.toLowerCase();
+      if(productNameLC.includes(searchValueLC)) {
+        return true;
+      }
+      return false;
+    })
+  }
+
 
   let productsHTML = '';
 
   // building productsHTML
-  products.forEach((product) => {
+  filteredProducts.forEach((product) => {
     const productHTML = /* html */ `
       <div class="product-container js-product-container">
         <div class="product-image-container">

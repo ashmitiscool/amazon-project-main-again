@@ -13,9 +13,9 @@ export function renderAmazonHeader() {
       </div>
   
       <div class="amazon-header-middle-section">
-        <input class="search-bar" type="text" placeholder="Search">
+        <input class="search-bar js-search-bar" type="text" placeholder="Search">
   
-        <button class="search-button">
+        <button class="search-button js-search-button">
           <img class="search-icon" src="images/icons/search-icon.png">
         </button>
       </div>
@@ -33,6 +33,23 @@ export function renderAmazonHeader() {
         </a>
       </div>    
     `
+
+  // search button functionality
+  const searchButton = document.querySelector('.js-search-button');
+  const searchBar = document.querySelector('.js-search-bar');
+  searchButton.addEventListener('click', () => {
+    search();
+  });
+  searchBar.addEventListener('keydown', (e) => {
+    if(e.key === 'Enter') {
+      search();
+    }
+  })
+}
+
+function search() {
+  const searchValue = document.querySelector('.js-search-bar').value;
+  window.location.href = `/amazon.html?search=${searchValue}`;
 }
 
 export function updateCartQuantityElem() {
