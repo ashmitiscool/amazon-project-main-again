@@ -15,7 +15,18 @@ export async function renderAmazonHomePage() {
     filteredProducts = products.filter((productDetails) => {
       const productNameLC = productDetails.name.toLowerCase();
       const searchValueLC = searchValue.toLowerCase();
-      if(productNameLC.includes(searchValueLC)) {
+
+      /** Example of keywords:
+        [
+          "bag",
+          "backpack",
+          "pack"
+        ]
+       */
+      const { keywords } = productDetails;
+      const keywordsLC = keywords.map(keyword => keyword.toLowerCase());
+
+      if(productNameLC.includes(searchValueLC) || keywordsLC.includes(searchValueLC)) {
         return true;
       }
       return false;

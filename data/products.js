@@ -26,6 +26,7 @@ class Product {
   name;
   rating;
   priceCents;
+  keywords;
 
   constructor(productDetails) {
     this.id = productDetails.id;
@@ -33,6 +34,7 @@ class Product {
     this.name = productDetails.name;
     this.rating = productDetails.rating;
     this.priceCents = productDetails.priceCents;
+    this.keywords = productDetails.keywords;
   }
 
   getStarsURL() {
@@ -89,36 +91,6 @@ class Appliance extends Product {
 
 /*
 export const products = [
-  {
-    id: "9b2d6a5e-1c73-4f88-a2b4-6e1c9d7f0a35",
-    image: "images/products/backpack.jpg",
-    name: "Casual Travel Laptop Backpack",
-    rating: {
-      stars: 4,
-      count: 129
-    },
-    priceCents: 2110,
-    keywords: [
-      "bag",
-      "backpack",
-      "pack"
-    ]
-  },
-  {
-    id: "5f7a2c91-8d44-4e3f-9c71-2a0d6b3e4f92",
-    image: "images/products/umbrella.jpg",
-    name: "Lightweight Compact Rain Umbrella",
-    rating: {
-      stars: 4,
-      count: 69
-    },
-    priceCents: 820,
-    keywords: [
-      "umbrella",
-      "rain",
-      "brella"
-    ]
-  },
   {
     id: "e43638ce-6aa0-4b85-b27f-e1d07eb678c6",
     image: "images/products/athletic-cotton-socks-6-pairs.jpg",
